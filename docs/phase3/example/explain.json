@@ -1,0 +1,375 @@
+{
+  "questionId": "demo",
+  "questionVersion": 1,
+  "partId": "demo-1-0",
+  "attemptId": "practice",
+  "taskId": "sample",
+  "schemaVersion": 1,
+  "planId": "demoplan",
+  "planVersion": 3,
+  "stepId": "explain",
+  "topic": "launch",
+  "level": "explain",
+  "style": "diagram",
+  "facts": [
+    {
+      "id": "h",
+      "source": "given",
+      "value": 12.8,
+      "unit": "m",
+      "anchors": [
+        {
+          "type": "text",
+          "sourceId": "demo",
+          "start": 3,
+          "end": 9,
+          "quote": "12.8 m"
+        }
+      ],
+      "confirmed": true,
+      "precision": 0.1
+    },
+    {
+      "id": "v",
+      "source": "given",
+      "value": 6,
+      "unit": "m/s",
+      "anchors": [
+        {
+          "type": "text",
+          "sourceId": "demo",
+          "start": 15,
+          "end": 20,
+          "quote": "6 m/s"
+        }
+      ],
+      "confirmed": true,
+      "precision": 1
+    },
+    {
+      "id": "g",
+      "source": "given",
+      "value": 10,
+      "unit": "m/s²",
+      "anchors": [
+        {
+          "type": "text",
+          "sourceId": "demo",
+          "start": 42,
+          "end": 49,
+          "quote": "10 m/s²"
+        }
+      ],
+      "confirmed": true,
+      "precision": 1
+    },
+    {
+      "id": "origin",
+      "source": "assumption",
+      "value": 0,
+      "unit": "m",
+      "anchors": [
+        {
+          "type": "text",
+          "sourceId": "demo",
+          "start": 3,
+          "end": 9,
+          "quote": "12.8 m"
+        }
+      ],
+      "confirmed": true
+    },
+    {
+      "id": "time",
+      "source": "derived",
+      "value": 1.6,
+      "unit": "s",
+      "anchors": [],
+      "dependsOn": [
+        "h",
+        "v",
+        "g"
+      ],
+      "ruleId": "horizontalLaunch",
+      "confirmed": true
+    },
+    {
+      "id": "range",
+      "source": "derived",
+      "value": 9.600000000000001,
+      "unit": "m",
+      "anchors": [],
+      "dependsOn": [
+        "h",
+        "v",
+        "g"
+      ],
+      "ruleId": "horizontalLaunch",
+      "confirmed": true
+    }
+  ],
+  "nodes": [
+    {
+      "id": "axis",
+      "role": "given",
+      "anchorIds": [
+        "ref2"
+      ],
+      "primitive": "axis",
+      "bindings": {
+        "scale": "h"
+      }
+    },
+    {
+      "id": "ruler",
+      "role": "given",
+      "anchorIds": [
+        "ref0"
+      ],
+      "primitive": "marker",
+      "bindings": {
+        "target": "axis"
+      }
+    },
+    {
+      "id": "ballA",
+      "role": "given",
+      "anchorIds": [
+        "ref0"
+      ],
+      "primitive": "point",
+      "bindings": {
+        "x": "origin",
+        "y": "origin"
+      }
+    },
+    {
+      "id": "ballB",
+      "role": "guide",
+      "anchorIds": [
+        "ref0"
+      ],
+      "primitive": "point",
+      "bindings": {
+        "x": "origin",
+        "y": "origin"
+      }
+    },
+    {
+      "id": "velocity",
+      "role": "given",
+      "anchorIds": [
+        "ref1"
+      ],
+      "primitive": "vector",
+      "bindings": {
+        "origin": "ballA",
+        "magnitude": "v",
+        "axis": "axis"
+      }
+    },
+    {
+      "id": "trace",
+      "role": "guide",
+      "anchorIds": [],
+      "primitive": "marker",
+      "bindings": {
+        "target": "ballA"
+      }
+    },
+    {
+      "id": "plot",
+      "role": "guide",
+      "anchorIds": [],
+      "primitive": "marker",
+      "bindings": {
+        "target": "trace"
+      }
+    }
+  ],
+  "relations": [
+    {
+      "id": "flight",
+      "operator": "horizontalLaunch",
+      "inputs": {
+        "h": "h",
+        "v": "v",
+        "g": "g"
+      },
+      "outputs": [
+        "time",
+        "range"
+      ]
+    }
+  ],
+  "anchors": [
+    {
+      "id": "ref0",
+      "anchor": {
+        "type": "text",
+        "sourceId": "demo",
+        "start": 3,
+        "end": 9,
+        "quote": "12.8 m"
+      }
+    },
+    {
+      "id": "ref1",
+      "anchor": {
+        "type": "text",
+        "sourceId": "demo",
+        "start": 15,
+        "end": 20,
+        "quote": "6 m/s"
+      }
+    },
+    {
+      "id": "ref2",
+      "anchor": {
+        "type": "text",
+        "sourceId": "demo",
+        "start": 42,
+        "end": 49,
+        "quote": "10 m/s²"
+      }
+    }
+  ],
+  "layout": {
+    "coordinates": "right-down",
+    "durationMs": 28480,
+    "simulationMax": 1.6
+  },
+  "checkpoints": [],
+  "cues": [
+    {
+      "id": "cue0",
+      "stepId": "explain1",
+      "fromMs": 0,
+      "toMs": 4960,
+      "targetIds": [
+        "velocity",
+        "ruler"
+      ],
+      "clock": "lesson",
+      "action": "focus"
+    },
+    {
+      "id": "motion",
+      "stepId": "explain1",
+      "fromMs": 0,
+      "toMs": 17600,
+      "targetIds": [
+        "ballA",
+        "ballB"
+      ],
+      "clock": "simulation",
+      "action": "move",
+      "from": 0,
+      "to": 1.6
+    },
+    {
+      "id": "cue1",
+      "stepId": "explain2",
+      "fromMs": 4960,
+      "toMs": 12160,
+      "targetIds": [
+        "ballA",
+        "ballB"
+      ],
+      "clock": "lesson",
+      "action": "focus"
+    },
+    {
+      "id": "cue2",
+      "stepId": "explain3",
+      "fromMs": 12160,
+      "toMs": 17600,
+      "targetIds": [
+        "ruler",
+        "ballA",
+        "ballB"
+      ],
+      "clock": "lesson",
+      "action": "focus"
+    },
+    {
+      "id": "cue3",
+      "stepId": "explain4",
+      "fromMs": 17600,
+      "toMs": 22400,
+      "targetIds": [
+        "plot",
+        "ballA",
+        "ballB"
+      ],
+      "clock": "lesson",
+      "action": "focus"
+    },
+    {
+      "id": "cue4",
+      "stepId": "explain5",
+      "fromMs": 22400,
+      "toMs": 28480,
+      "targetIds": [
+        "ballA",
+        "ballB"
+      ],
+      "clock": "lesson",
+      "action": "focus"
+    }
+  ],
+  "boardBlocks": [
+    {
+      "id": "board0",
+      "cueId": "cue0",
+      "text": "从平台起算，向右为正，向下为正。忽略空气阻力，竖直初速度为零。",
+      "caption": "从平台起算，向右为正，向下为正。忽略空气阻力，竖直初速度为零。",
+      "targetIds": [
+        "velocity",
+        "ruler"
+      ]
+    },
+    {
+      "id": "board1",
+      "cueId": "cue1",
+      "text": "经过时间 t，下落 s = gt²/2，离地高度 H = h − s。比较同一时刻的两球。",
+      "caption": "经过时间 t，下落 s = gt²/2，离地高度 H = h − s。比较同一时刻的两球。",
+      "targetIds": [
+        "ballA",
+        "ballB"
+      ]
+    },
+    {
+      "id": "board2",
+      "cueId": "cue2",
+      "text": "落地时 s = h，取正根 t = √(2h/g) ≈ 1.6 s。",
+      "caption": "落地时 s = h，取正根 t = √(2h/g) ≈ 1.6 s。",
+      "targetIds": [
+        "ruler",
+        "ballA",
+        "ballB"
+      ]
+    },
+    {
+      "id": "board3",
+      "cueId": "cue3",
+      "text": "水平方向做匀速运动，落地时 x = v₀t ≈ 9.6 m。",
+      "caption": "水平方向做匀速运动，落地时 x = v₀t ≈ 9.6 m。",
+      "targetIds": [
+        "plot",
+        "ballA",
+        "ballB"
+      ]
+    },
+    {
+      "id": "board4",
+      "cueId": "cue4",
+      "text": "同一高度同时平抛，两球同时落地。只把水平初速度加倍，射程加倍。请用游标检验。",
+      "caption": "同一高度同时平抛，两球同时落地。只把水平初速度加倍，射程加倍。请用游标检验。",
+      "targetIds": [
+        "ballA",
+        "ballB"
+      ]
+    }
+  ]
+}

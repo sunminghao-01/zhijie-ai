@@ -1,0 +1,255 @@
+{
+  "questionId": "demo",
+  "questionVersion": 1,
+  "partId": "demo-1-0",
+  "attemptId": "practice",
+  "taskId": "sample",
+  "schemaVersion": 1,
+  "planId": "demoplan",
+  "planVersion": 1,
+  "stepId": "predict",
+  "topic": "launch",
+  "level": "predict",
+  "style": "diagram",
+  "facts": [
+    {
+      "id": "h",
+      "source": "given",
+      "value": 12.8,
+      "unit": "m",
+      "anchors": [
+        {
+          "type": "text",
+          "sourceId": "demo",
+          "start": 3,
+          "end": 9,
+          "quote": "12.8 m"
+        }
+      ],
+      "confirmed": true,
+      "precision": 0.1
+    },
+    {
+      "id": "v",
+      "source": "given",
+      "value": 6,
+      "unit": "m/s",
+      "anchors": [
+        {
+          "type": "text",
+          "sourceId": "demo",
+          "start": 15,
+          "end": 20,
+          "quote": "6 m/s"
+        }
+      ],
+      "confirmed": true,
+      "precision": 1
+    },
+    {
+      "id": "g",
+      "source": "given",
+      "value": 10,
+      "unit": "m/s²",
+      "anchors": [
+        {
+          "type": "text",
+          "sourceId": "demo",
+          "start": 42,
+          "end": 49,
+          "quote": "10 m/s²"
+        }
+      ],
+      "confirmed": true,
+      "precision": 1
+    },
+    {
+      "id": "origin",
+      "source": "assumption",
+      "value": 0,
+      "unit": "m",
+      "anchors": [
+        {
+          "type": "text",
+          "sourceId": "demo",
+          "start": 3,
+          "end": 9,
+          "quote": "12.8 m"
+        }
+      ],
+      "confirmed": true
+    }
+  ],
+  "nodes": [
+    {
+      "id": "axis",
+      "role": "given",
+      "anchorIds": [
+        "ref2"
+      ],
+      "primitive": "axis",
+      "bindings": {
+        "scale": "h"
+      }
+    },
+    {
+      "id": "ruler",
+      "role": "given",
+      "anchorIds": [
+        "ref0"
+      ],
+      "primitive": "marker",
+      "bindings": {
+        "target": "axis"
+      }
+    },
+    {
+      "id": "ballA",
+      "role": "given",
+      "anchorIds": [
+        "ref0"
+      ],
+      "primitive": "point",
+      "bindings": {
+        "x": "origin",
+        "y": "origin"
+      }
+    },
+    {
+      "id": "ballB",
+      "role": "guide",
+      "anchorIds": [
+        "ref0"
+      ],
+      "primitive": "point",
+      "bindings": {
+        "x": "origin",
+        "y": "origin"
+      }
+    },
+    {
+      "id": "velocity",
+      "role": "given",
+      "anchorIds": [
+        "ref1"
+      ],
+      "primitive": "vector",
+      "bindings": {
+        "origin": "ballA",
+        "magnitude": "v",
+        "axis": "axis"
+      }
+    }
+  ],
+  "relations": [],
+  "anchors": [
+    {
+      "id": "ref0",
+      "anchor": {
+        "type": "text",
+        "sourceId": "demo",
+        "start": 3,
+        "end": 9,
+        "quote": "12.8 m"
+      }
+    },
+    {
+      "id": "ref1",
+      "anchor": {
+        "type": "text",
+        "sourceId": "demo",
+        "start": 15,
+        "end": 20,
+        "quote": "6 m/s"
+      }
+    },
+    {
+      "id": "ref2",
+      "anchor": {
+        "type": "text",
+        "sourceId": "demo",
+        "start": 42,
+        "end": 49,
+        "quote": "10 m/s²"
+      }
+    }
+  ],
+  "layout": {
+    "coordinates": "right-down",
+    "durationMs": 8640
+  },
+  "checkpoints": [
+    {
+      "id": "question",
+      "taskId": "sample",
+      "skill": "核对条件",
+      "prompt": "同一高度同时水平抛出，哪一个球先落地？",
+      "interaction": "select",
+      "targetIds": [
+        "ballA",
+        "ballB"
+      ]
+    }
+  ],
+  "cues": [
+    {
+      "id": "cue0",
+      "stepId": "predict1",
+      "fromMs": 0,
+      "toMs": 5600,
+      "targetIds": [
+        "ruler"
+      ],
+      "clock": "lesson",
+      "action": "focus"
+    },
+    {
+      "id": "cue1",
+      "stepId": "predict2",
+      "fromMs": 5600,
+      "toMs": 8640,
+      "targetIds": [
+        "velocity",
+        "ballA",
+        "ballB"
+      ],
+      "clock": "lesson",
+      "action": "focus"
+    },
+    {
+      "id": "wait",
+      "stepId": "predict2",
+      "fromMs": 8640,
+      "toMs": 8640,
+      "targetIds": [
+        "ballA",
+        "ballB"
+      ],
+      "clock": "lesson",
+      "action": "pauseForAnswer",
+      "checkpointId": "question"
+    }
+  ],
+  "boardBlocks": [
+    {
+      "id": "board0",
+      "cueId": "cue0",
+      "text": "以抛出点为原点，向右为水平正方向，向下为下落正方向。按无阻力平抛观察。",
+      "caption": "以抛出点为原点，向右为水平正方向，向下为下落正方向。按无阻力平抛观察。",
+      "targetIds": [
+        "ruler"
+      ]
+    },
+    {
+      "id": "board1",
+      "cueId": "cue1",
+      "text": "同一高度同时水平抛出，哪一个球先落地？",
+      "caption": "同一高度同时水平抛出，哪一个球先落地？",
+      "targetIds": [
+        "velocity",
+        "ballA",
+        "ballB"
+      ]
+    }
+  ]
+}

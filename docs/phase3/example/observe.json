@@ -1,0 +1,288 @@
+{
+  "questionId": "demo",
+  "questionVersion": 1,
+  "partId": "demo-1-0",
+  "attemptId": "practice",
+  "taskId": "sample",
+  "schemaVersion": 1,
+  "planId": "demoplan",
+  "planVersion": 2,
+  "stepId": "observe",
+  "topic": "launch",
+  "level": "observe",
+  "style": "diagram",
+  "facts": [
+    {
+      "id": "h",
+      "source": "given",
+      "value": 12.8,
+      "unit": "m",
+      "anchors": [
+        {
+          "type": "text",
+          "sourceId": "demo",
+          "start": 3,
+          "end": 9,
+          "quote": "12.8 m"
+        }
+      ],
+      "confirmed": true,
+      "precision": 0.1
+    },
+    {
+      "id": "v",
+      "source": "given",
+      "value": 6,
+      "unit": "m/s",
+      "anchors": [
+        {
+          "type": "text",
+          "sourceId": "demo",
+          "start": 15,
+          "end": 20,
+          "quote": "6 m/s"
+        }
+      ],
+      "confirmed": true,
+      "precision": 1
+    },
+    {
+      "id": "g",
+      "source": "given",
+      "value": 10,
+      "unit": "m/s²",
+      "anchors": [
+        {
+          "type": "text",
+          "sourceId": "demo",
+          "start": 42,
+          "end": 49,
+          "quote": "10 m/s²"
+        }
+      ],
+      "confirmed": true,
+      "precision": 1
+    },
+    {
+      "id": "origin",
+      "source": "assumption",
+      "value": 0,
+      "unit": "m",
+      "anchors": [
+        {
+          "type": "text",
+          "sourceId": "demo",
+          "start": 3,
+          "end": 9,
+          "quote": "12.8 m"
+        }
+      ],
+      "confirmed": true
+    }
+  ],
+  "nodes": [
+    {
+      "id": "axis",
+      "role": "given",
+      "anchorIds": [
+        "ref2"
+      ],
+      "primitive": "axis",
+      "bindings": {
+        "scale": "h"
+      }
+    },
+    {
+      "id": "ruler",
+      "role": "given",
+      "anchorIds": [
+        "ref0"
+      ],
+      "primitive": "marker",
+      "bindings": {
+        "target": "axis"
+      }
+    },
+    {
+      "id": "ballA",
+      "role": "given",
+      "anchorIds": [
+        "ref0"
+      ],
+      "primitive": "point",
+      "bindings": {
+        "x": "origin",
+        "y": "origin"
+      }
+    },
+    {
+      "id": "ballB",
+      "role": "guide",
+      "anchorIds": [
+        "ref0"
+      ],
+      "primitive": "point",
+      "bindings": {
+        "x": "origin",
+        "y": "origin"
+      }
+    },
+    {
+      "id": "velocity",
+      "role": "given",
+      "anchorIds": [
+        "ref1"
+      ],
+      "primitive": "vector",
+      "bindings": {
+        "origin": "ballA",
+        "magnitude": "v",
+        "axis": "axis"
+      }
+    },
+    {
+      "id": "trace",
+      "role": "guide",
+      "anchorIds": [],
+      "primitive": "marker",
+      "bindings": {
+        "target": "ballA"
+      }
+    },
+    {
+      "id": "plot",
+      "role": "guide",
+      "anchorIds": [],
+      "primitive": "marker",
+      "bindings": {
+        "target": "trace"
+      }
+    }
+  ],
+  "relations": [],
+  "anchors": [
+    {
+      "id": "ref0",
+      "anchor": {
+        "type": "text",
+        "sourceId": "demo",
+        "start": 3,
+        "end": 9,
+        "quote": "12.8 m"
+      }
+    },
+    {
+      "id": "ref1",
+      "anchor": {
+        "type": "text",
+        "sourceId": "demo",
+        "start": 15,
+        "end": 20,
+        "quote": "6 m/s"
+      }
+    },
+    {
+      "id": "ref2",
+      "anchor": {
+        "type": "text",
+        "sourceId": "demo",
+        "start": 42,
+        "end": 49,
+        "quote": "10 m/s²"
+      }
+    }
+  ],
+  "layout": {
+    "coordinates": "right-down",
+    "durationMs": 6400,
+    "simulationMax": 0.5
+  },
+  "checkpoints": [
+    {
+      "id": "question",
+      "taskId": "sample",
+      "skill": "分解运动",
+      "prompt": "试算竖直位移达到高度 h 所用的时间。",
+      "interaction": "quantity",
+      "targetIds": [
+        "ballA",
+        "ballB"
+      ]
+    }
+  ],
+  "cues": [
+    {
+      "id": "cue0",
+      "stepId": "observe1",
+      "fromMs": 0,
+      "toMs": 3360,
+      "targetIds": [
+        "ballA",
+        "ballB"
+      ],
+      "clock": "lesson",
+      "action": "focus"
+    },
+    {
+      "id": "motion",
+      "stepId": "observe1",
+      "fromMs": 0,
+      "toMs": 3360,
+      "targetIds": [
+        "ballA",
+        "ballB"
+      ],
+      "clock": "simulation",
+      "action": "move",
+      "from": 0,
+      "to": 0.5
+    },
+    {
+      "id": "cue1",
+      "stepId": "observe2",
+      "fromMs": 3360,
+      "toMs": 6400,
+      "targetIds": [
+        "ruler",
+        "plot"
+      ],
+      "clock": "lesson",
+      "action": "focus"
+    },
+    {
+      "id": "wait",
+      "stepId": "observe2",
+      "fromMs": 6400,
+      "toMs": 6400,
+      "targetIds": [
+        "ballA",
+        "ballB"
+      ],
+      "clock": "lesson",
+      "action": "pauseForAnswer",
+      "checkpointId": "question"
+    }
+  ],
+  "boardBlocks": [
+    {
+      "id": "board0",
+      "cueId": "cue0",
+      "text": "拖动时间游标，比较同一时刻两球的下落距离。",
+      "caption": "拖动时间游标，比较同一时刻两球的下落距离。",
+      "targetIds": [
+        "ballA",
+        "ballB"
+      ]
+    },
+    {
+      "id": "board1",
+      "cueId": "cue1",
+      "text": "试算竖直位移达到高度 h 所用的时间。",
+      "caption": "试算竖直位移达到高度 h 所用的时间。",
+      "targetIds": [
+        "ruler",
+        "plot"
+      ]
+    }
+  ]
+}

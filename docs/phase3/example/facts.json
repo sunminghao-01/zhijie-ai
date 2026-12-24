@@ -1,0 +1,53 @@
+[
+  {
+    "id": "h",
+    "value": 12.8,
+    "unit": "m",
+    "source": "given",
+    "confirmed": true,
+    "anchors": [
+      {
+        "type": "text",
+        "sourceId": "demo",
+        "start": 3,
+        "end": 9,
+        "quote": "12.8 m"
+      }
+    ],
+    "precision": 0.1
+  },
+  {
+    "id": "v",
+    "value": 6,
+    "unit": "m/s",
+    "source": "given",
+    "confirmed": true,
+    "anchors": [
+      {
+        "type": "text",
+        "sourceId": "demo",
+        "start": 15,
+        "end": 20,
+        "quote": "6 m/s"
+      }
+    ],
+    "precision": 1
+  },
+  {
+    "id": "g",
+    "value": 10,
+    "unit": "m/s²",
+    "source": "given",
+    "confirmed": true,
+    "anchors": [
+      {
+        "type": "text",
+        "sourceId": "demo",
+        "start": 42,
+        "end": 49,
+        "quote": "10 m/s²"
+      }
+    ],
+    "precision": 1
+  }
+]

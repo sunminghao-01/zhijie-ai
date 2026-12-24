@@ -1,0 +1,255 @@
+{
+  "scope": {
+    "questionId": "demo",
+    "questionVersion": 1,
+    "partId": "demo-1-0",
+    "taskId": "sample",
+    "attemptId": "practice"
+  },
+  "planId": "demoplan",
+  "topic": "launch",
+  "problem": {
+    "topic": "launch",
+    "h": 12.8,
+    "v": 6,
+    "g": 10,
+    "askTime": true,
+    "askRange": true,
+    "compare": false
+  },
+  "lesson": [],
+  "answers": {
+    "time": 1.6,
+    "range": 9.600000000000001
+  },
+  "gates": [
+    {
+      "level": "predict",
+      "requires": null,
+      "check": "select",
+      "taskId": "sample",
+      "rule": "launch"
+    },
+    {
+      "level": "observe",
+      "requires": "predict",
+      "check": "quantity",
+      "taskId": "sample",
+      "rule": "launch"
+    },
+    {
+      "level": "explain",
+      "requires": null,
+      "check": "review",
+      "taskId": "sample",
+      "rule": "launch"
+    }
+  ],
+  "actions": {
+    "predict": [
+      "同一高度同时水平抛出，哪一个球先落地？",
+      "只改变水平初速度，先选出你预测的落地顺序。"
+    ],
+    "observe": [
+      "试算竖直位移达到高度 h 所用的时间。",
+      "比较同一时刻两球的位置，再试算竖直位移达到高度 h 所用的时间。"
+    ],
+    "explain": [
+      "请对照原题，独立复述这一步。",
+      "回到作答区，试着独立完成这一步。"
+    ]
+  },
+  "objectIds": [
+    "h",
+    "v",
+    "g",
+    "ruler",
+    "velocity",
+    "ballA",
+    "ballB",
+    "plot",
+    "trace",
+    "axis",
+    "prediction",
+    "same",
+    "fast",
+    "slow",
+    "time",
+    "range",
+    "effect",
+    "distanceOnly",
+    "timeOnly",
+    "both",
+    "neither"
+  ],
+  "anchors": [
+    {
+      "type": "text",
+      "sourceId": "demo",
+      "start": 3,
+      "end": 9,
+      "quote": "12.8 m"
+    },
+    {
+      "type": "text",
+      "sourceId": "demo",
+      "start": 15,
+      "end": 20,
+      "quote": "6 m/s"
+    },
+    {
+      "type": "text",
+      "sourceId": "demo",
+      "start": 42,
+      "end": 49,
+      "quote": "10 m/s²"
+    }
+  ],
+  "steps": [
+    {
+      "level": "predict",
+      "requires": null,
+      "style": "diagram",
+      "action": 0,
+      "check": "select",
+      "targets": [
+        "ballA",
+        "ballB"
+      ]
+    },
+    {
+      "level": "observe",
+      "requires": "predict",
+      "style": "diagram",
+      "action": 0,
+      "check": "quantity",
+      "targets": [
+        "ballA",
+        "ballB"
+      ]
+    },
+    {
+      "level": "explain",
+      "requires": null,
+      "style": "diagram",
+      "action": 0,
+      "check": "review",
+      "targets": [
+        "ballA",
+        "ballB"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "h",
+      "source": "given",
+      "value": 12.8,
+      "unit": "m",
+      "anchors": [
+        {
+          "type": "text",
+          "sourceId": "demo",
+          "start": 3,
+          "end": 9,
+          "quote": "12.8 m"
+        }
+      ],
+      "confirmed": true,
+      "precision": 0.1
+    },
+    {
+      "id": "v",
+      "source": "given",
+      "value": 6,
+      "unit": "m/s",
+      "anchors": [
+        {
+          "type": "text",
+          "sourceId": "demo",
+          "start": 15,
+          "end": 20,
+          "quote": "6 m/s"
+        }
+      ],
+      "confirmed": true,
+      "precision": 1
+    },
+    {
+      "id": "g",
+      "source": "given",
+      "value": 10,
+      "unit": "m/s²",
+      "anchors": [
+        {
+          "type": "text",
+          "sourceId": "demo",
+          "start": 42,
+          "end": 49,
+          "quote": "10 m/s²"
+        }
+      ],
+      "confirmed": true,
+      "precision": 1
+    },
+    {
+      "id": "origin",
+      "source": "assumption",
+      "value": 0,
+      "unit": "m",
+      "anchors": [
+        {
+          "type": "text",
+          "sourceId": "demo",
+          "start": 3,
+          "end": 9,
+          "quote": "12.8 m"
+        }
+      ],
+      "confirmed": true
+    },
+    {
+      "id": "time",
+      "value": 1.6,
+      "unit": "s",
+      "source": "derived",
+      "confirmed": true,
+      "anchors": [],
+      "ruleId": "horizontalLaunch",
+      "dependsOn": [
+        "h",
+        "v",
+        "g"
+      ]
+    },
+    {
+      "id": "range",
+      "value": 9.600000000000001,
+      "unit": "m",
+      "source": "derived",
+      "confirmed": true,
+      "anchors": [],
+      "ruleId": "horizontalLaunch",
+      "dependsOn": [
+        "h",
+        "v",
+        "g"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "id": "flight",
+      "operator": "horizontalLaunch",
+      "inputs": {
+        "h": "h",
+        "v": "v",
+        "g": "g"
+      },
+      "outputs": [
+        "time",
+        "range"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+@echo off
+call "%~dp0local-env.cmd"
+call npm.cmd run build && call npm.cmd test && call npm.cmd run test:phase2 && call npm.cmd run test:phase3:unit && call npm.cmd run test:phase3:integration && call npm.cmd run test:phase4:contracts && call npm.cmd run test:phase4:engine && call npm.cmd run test:phase4:storage && call npm.cmd run test:phase4:ui && call npm.cmd run test:phase4:integration && call npm.cmd run test:phase5:contracts && call npm.cmd run test:phase5:paper && call npm.cmd run test:phase5:training && call npm.cmd run test:phase5:schedule && call npm.cmd run test:phase5:integration && call npm.cmd run test:phase5:ui && call npm.cmd run e2e
+pause
